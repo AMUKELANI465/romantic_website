@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>My Future Wife ❤️</title>
+
+  <!-- Romantic Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      background: linear-gradient(135deg,#ff758c,#ff7eb3);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+      overflow-x:hidden;
+      color:white;
+      position:relative;
+    }
+
+    .container{
+      width:100%;
+      max-width:420px;
+      background:rgba(255,255,255,0.15);
+      backdrop-filter:blur(12px);
+      border-radius:30px;
+      padding:25px;
+      text-align:center;
+      box-shadow:0 10px 35px rgba(0,0,0,0.25);
+      animation:fadeIn 1.5s ease;
+    }
+
+    .photo{
+      width:100%;
+      height:320px;
+      object-fit:cover;
+      border-radius:25px;
+      border:4px solid white;
+      margin-bottom:20px;
+      box-shadow:0 8px 25px rgba(0,0,0,0.25);
+    }
+
+    h1{
+      font-family:'Great Vibes', cursive;
+      font-size:3rem;
+      margin-bottom:15px;
+      font-weight:normal;
+    }
+
+    .message{
+      font-size:1rem;
+      line-height:1.9;
+      margin-bottom:30px;
+    }
+
+    .proposal-box{
+      background:rgba(255,255,255,0.12);
+      padding:20px;
+      border-radius:20px;
+    }
+
+    .proposal-box h2{
+      font-family:'Great Vibes', cursive;
+      font-size:2.5rem;
+      margin-bottom:20px;
+      font-weight:normal;
+    }
+
+    .buttons{
+      position:relative;
+      height:140px;
+    }
+
+    button{
+      border:none;
+      border-radius:50px;
+      padding:14px 24px;
+      font-size:1rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .yes-btn{
+      background:white;
+      color:#ff4f81;
+      margin-bottom:20px;
+      width:100%;
+    }
+
+    .yes-btn:hover{
+      transform:scale(1.03);
+    }
+
+    .no-btn{
+      background:#ff4f81;
+      color:white;
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      top:75px;
+    }
+
+    .final-message{
+      display:none;
+      margin-top:20px;
+      font-size:1.2rem;
+      line-height:1.7;
+      animation:fadeIn 1s ease;
+    }
+
+    .heart{
+      position:fixed;
+      font-size:20px;
+      animation:floatUp 6s linear infinite;
+      opacity:0.7;
+      pointer-events:none;
+    }
+
+    @keyframes floatUp{
+      0%{
+        transform:translateY(100vh) scale(0);
+      }
+
+      100%{
+        transform:translateY(-10vh) scale(1);
+      }
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- YOUR IMAGE -->
+    <img src="1d2616b0-d3ff-41b6-aa1e-b0bd706ae493.jpg" alt="Us Together" class="photo">
+
+    <h1>To My Future Wife ❤️</h1>
+
+    <div class="message">
+      When I met you in 2024, I knew almost immediately that you were different.
+      <br><br>
+
+      Somehow, my heart became certain about you before I even understood why.
+      You became my peace, my happiness, and the best part of my life.
+      <br><br>
+
+      Loving you feels natural.
+      Like something my heart had already decided long ago.
+      <br><br>
+
+      So technically… you were always going to end up here 😂❤️
+    </div>
+
+    <div class="proposal-box">
+
+      <h2>Will You Marry Me? 💍</h2>
+
+      <div class="buttons">
+
+        <button class="yes-btn" onclick="sayYes()">
+          Yes Of Course ❤️
+        </button>
+
+        <button class="no-btn" id="noBtn">
+          No 😭
+        </button>
+
+      </div>
+
+      <div class="final-message" id="finalMessage">
+        I knew it 😌❤️
+        <br><br>
+        You officially belong to me forever now.
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    function sayYes(){
+      document.getElementById("finalMessage").style.display = "block";
+    }
+
+    // Mobile friendly escaping NO button
+    const noBtn = document.getElementById("noBtn");
+
+    function moveButton(){
+
+      const container = document.querySelector(".buttons");
+
+      const maxX = container.offsetWidth - noBtn.offsetWidth;
+      const maxY = container.offsetHeight - noBtn.offsetHeight;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+    }
+
+    noBtn.addEventListener("click", moveButton);
+    noBtn.addEventListener("touchstart", moveButton);
+
+    // Floating hearts
+    function createHeart(){
+
+      const heart = document.createElement("div");
+
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 300);
+
+  </script>
+
+</body>
+</html>
